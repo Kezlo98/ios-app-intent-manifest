@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iaim.dev/schemas/1.0/manifest.json",
+  "title": "IAIM Manifest",
+  "description": "iOS App Intent Manifest - a minimal JSON specification for describing iOS App Intents",
+  "type": "object",
+  "required": ["version", "app", "intents"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version in MAJOR.MINOR format"
+    },
+    "app": {
+      "type": "object",
+      "description": "App metadata",
+      "required": ["name", "bundleId"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the app"
+        },
+        "bundleId": {
+          "type": "string",
+          "description": "iOS bundle identifier (e.g., com.example.myapp)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "intents": {
+      "type": "array",
+      "description": "List of app intents exposed by the app",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable intent identifier",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "What the intent does - write for AI consumption",
+            "minLength": 1
+          },
+          "params": {
+            "type": "array",
+            "description": "Input parameters for the intent",
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Parameter name",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Parameter type",
+                  "enum": ["string", "number", "boolean", "array", "object"]
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Parameter description for AI understanding"
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether this parameter is required",
+                  "default": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "returns": {
+            "type": "object",
+            "description": "Return type description",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Return type",
+                "enum": ["string", "number", "boolean", "array", "object", "null"]
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the return value"
+              }
+            },
+            "additionalProperties": false
+          },
+          "requiresConfirmation": {
+            "type": "boolean",
+            "description": "Whether this intent requires user confirmation before execution",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

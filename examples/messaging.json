@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "app": {
+    "name": "Messages",
+    "bundleId": "com.example.messages"
+  },
+  "intents": [
+    {
+      "name": "SendMessage",
+      "description": "Send a text message to a contact or phone number",
+      "params": [
+        {
+          "name": "recipient",
+          "type": "string",
+          "description": "Contact name or phone number to send the message to",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "The text content of the message to send",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Confirmation containing message ID, recipient, and timestamp"
+      },
+      "requiresConfirmation": true
+    },
+    {
+      "name": "ReadMessages",
+      "description": "Retrieve recent messages from a conversation",
+      "params": [
+        {
+          "name": "conversation",
+          "type": "string",
+          "description": "Contact name or conversation identifier to read messages from",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of messages to retrieve (default: 10)",
+          "required": false
+        }
+      ],
+      "returns": {
+        "type": "array",
+        "description": "List of messages with sender, content, and timestamp"
+      },
+      "requiresConfirmation": false
+    },
+    {
+      "name": "DeleteMessage",
+      "description": "Delete a specific message from a conversation",
+      "params": [
+        {
+          "name": "messageId",
+          "type": "string",
+          "description": "Unique identifier of the message to delete",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Confirmation of deletion with message ID"
+      },
+      "requiresConfirmation": true
+    }
+  ]
+}

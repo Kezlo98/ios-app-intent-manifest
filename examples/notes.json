@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "app": {
+    "name": "Notes",
+    "bundleId": "com.example.notes"
+  },
+  "intents": [
+    {
+      "name": "CreateNote",
+      "description": "Create a new note with title and optional body content",
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Title of the note",
+          "required": true
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "description": "Main content of the note",
+          "required": false
+        },
+        {
+          "name": "folder",
+          "type": "string",
+          "description": "Folder or category to organize the note in",
+          "required": false
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Created note with ID, title, body, and creation timestamp"
+      },
+      "requiresConfirmation": false
+    },
+    {
+      "name": "SearchNotes",
+      "description": "Search for notes matching a query string",
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search term to find in note titles and content",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of results to return (default: 20)",
+          "required": false
+        }
+      ],
+      "returns": {
+        "type": "array",
+        "description": "List of matching notes with ID, title, snippet, and modified date"
+      },
+      "requiresConfirmation": false
+    },
+    {
+      "name": "DeleteNote",
+      "description": "Delete a note permanently",
+      "params": [
+        {
+          "name": "noteId",
+          "type": "string",
+          "description": "Unique identifier of the note to delete",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Confirmation of deletion"
+      },
+      "requiresConfirmation": true
+    },
+    {
+      "name": "AppendToNote",
+      "description": "Add content to the end of an existing note",
+      "params": [
+        {
+          "name": "noteId",
+          "type": "string",
+          "description": "Unique identifier of the note to append to",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Text content to append to the note",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Updated note with ID and new content preview"
+      },
+      "requiresConfirmation": false
+    }
+  ]
+}
